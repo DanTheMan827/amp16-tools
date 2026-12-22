@@ -10,6 +10,7 @@ from unicorn.x86_const import UC_X86_REG_RDX, UC_X86_REG_RIP
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent/'core'))
+from tools.version import PATCH_VERSION
 from tools.targets import PPU, PPUS, BASE, identity, read_ps3, site, write_ps3
 
 TITLE = 'Enable Cheats'
@@ -33,12 +34,12 @@ def emit3():
         NPUB31810: [ All ]
     Author: "DanTheMan827"
     Notes: "{NOTE}"
-    Patch Version: 5.7
+    Patch Version: {PATCH_VERSION}
     Patch:
 '''
     for i,w in enumerate(PPC_CODE):
         body+=f'      - [ be32, 0x{PPC+i*4:08x}, 0x{w:08x} ]\n'
-    write_ps3(path,body,version='5.7')
+    write_ps3(path,body)
     return yaml.safe_load(path.read_text())
 
 
@@ -48,7 +49,7 @@ def emit4():
         root=ET.fromstring('<Patch><TitleID><ID>CUSA02480</ID></TitleID></Patch>')
         for version,addr in X86.items():
             meta=ET.SubElement(root,'Metadata',Title='Amplitude',Name=TITLE,Note=NOTE,
-                Author='DanTheMan827',PatchVer='5.7',AppVer=version,AppElf='eboot.bin')
+                Author='DanTheMan827',PatchVer=PATCH_VERSION,AppVer=version,AppElf='eboot.bin')
             if brand=='shadPS4':
                 meta.set('isEnabled','false')
             ET.SubElement(ET.SubElement(meta,'PatchList'),'Line',Type='bytes',

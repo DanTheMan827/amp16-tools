@@ -1,5 +1,6 @@
 """Build a separate, position-independent C image for each XML toggle."""
 from pathlib import Path
+from .version import PATCH_VERSION
 from .sources import c_sources
 from .features import enabled,note
 from .static import simple4
@@ -113,7 +114,7 @@ def xml(allgroups,kind,folder):
     for v,groups in allgroups.items():
         for k,(name,note,writes) in groups.items():
             attr=dict(Title='Amplitude',Name=name,Note=note,Author='DanTheMan827',
-                      PatchVer='5.1' if k=='custom_songs' else '4.0',AppVer=v,AppElf='eboot.bin')
+                      PatchVer=PATCH_VERSION,AppVer=v,AppElf='eboot.bin')
             if kind=='shadPS4':attr['isEnabled']='false'
             patch=ET.SubElement(ET.SubElement(root,'Metadata',**attr),'PatchList')
             for a,b in writes:ET.SubElement(patch,'Line',Type='bytes',Address=f'0x{a:08x}',Value=b.hex())

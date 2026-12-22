@@ -2,6 +2,8 @@ name: Build Amplitude patches
 
 on:
   push:
+    branches: ['**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -10,20 +12,31 @@ permissions:
 
 concurrency:
   group: amplitude-patches-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   build:
+    if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     defaults:
       run:
         shell: bash
-
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Identify an exact vX.Y.Z tag
+        id: version
+        run: |
+          version=''
+          if [[ "$GITHUB_REF" =~ ^refs/tags/v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            version="${BASH_REMATCH[1]}"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Locate the patch project
         id: project
@@ -50,31 +63,121 @@ jobs:
           sudo apt-get install -y --no-install-recommends build-essential binutils
           python -m pip install -r requirements.txt
 
-      - name: Build, test and package PS3 and PS4 patches
-        id: package
+      - name: Build and test both consoles
         working-directory: ${{ steps.project.outputs.dir }}
+        run: make -j"$(nproc)" check
+
+      - name: Set patch versions and package each loader
+        working-directory: ${{ steps.project.outputs.dir }}
+        env:
+          PATCH_VERSION: ${{ steps.version.outputs.version }}
         run: |
-          make -j"$(nproc)" package
-          shopt -s nullglob
-          patches=(build/dist/Amplitude_Patches_*.zip)
-          sources=(build/dist/Amplitude_Source_and_Patches_*.zip)
-          if (( ${#patches[@]} != 1 || ${#sources[@]} != 1 )); then
-            echo "::error::Expected one patches ZIP and one source ZIP"
-            exit 1
-          fi
-          echo "patches=$PWD/${patches[0]}" >> "$GITHUB_OUTPUT"
-          echo "sources=$PWD/${sources[0]}" >> "$GITHUB_OUTPUT"
+          python - <<'PY'
+          import os
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+          import yaml
 
-      - name: Upload patches
+          version = os.environ['PATCH_VERSION']
+          out = Path(os.environ['GITHUB_WORKSPACE']) / 'artifacts'
+          out.mkdir(exist_ok=True)
+          for loader, filename in [('RPCS3', 'Amplitude.yml'),
+                                   ('shadPS4', 'Amplitude.xml'),
+                                   ('GoldHEN', 'CUSA02480.xml')]:
+              source = Path('build/patches') / loader / filename
+              data = source.read_bytes()
+              if loader == 'RPCS3':
+                  def records(raw):
+                      doc = yaml.safe_load(raw)
+                      return [item for key, group in doc.items() if key.startswith('PPU-')
+                              for item in group.values()]
+
+                  entries = records(data)
+                  if version:
+                      # Keep the top-level YAML format Version unchanged.
+                      updated, n = re.subn(rb'(?m)^([ \t]+Patch Version:[ \t]*)[^\r\n]+',
+                                           lambda m: m[1] + version.encode(), data)
+                      if n != len(entries) or any(str(e['Patch Version']) != version
+                                                   for e in records(updated)):
+                          raise ValueError('Incomplete RPCS3 version update')
+                      data = updated
+              else:
+                  entries = ET.fromstring(data).findall('Metadata')
+                  if version:
+                      # AppVer selects the game build. Only change PatchVer.
+                      updated, n = re.subn(rb'\bPatchVer="[^"]*"', b'PatchVer="' + version.encode() + b'"', data)
+                      if n != len(entries) or any(e.get('PatchVer') != version
+                                                   for e in ET.fromstring(updated).findall('Metadata')):
+                          raise ValueError(f'Incomplete {loader} version update')
+                      data = updated
+              if not entries:
+                  raise ValueError(f'No patch entries for {loader}')
+              archive = out / f'{loader}.zip'
+              with ZipFile(archive, 'w') as z:
+                  item = ZipInfo(filename)
+                  item.external_attr = 0o100644 << 16
+                  z.writestr(item, data, compress_type=ZIP_DEFLATED)
+              with ZipFile(archive) as z:
+                  if z.namelist() != [filename] or z.read(filename) != data:
+                      raise ValueError(f'Invalid archive {archive}')
+              print(archive.name, filename, len(entries), 'entries', version or 'original versions')
+          PY
+
+      - name: Upload RPCS3.zip
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ steps.package.outputs.patches }}
+          path: artifacts/RPCS3.zip
           archive: false
           if-no-files-found: error
 
-      - name: Upload source and patches
+      - name: Upload shadPS4.zip
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ steps.package.outputs.sources }}
+          path: artifacts/shadPS4.zip
           archive: false
           if-no-files-found: error
+
+      - name: Upload GoldHEN.zip
+        uses: actions/upload-artifact@v7
+        with:
+          path: artifacts/GoldHEN.zip
+          archive: false
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted && needs.build.outputs.version != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download the three original ZIPs
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*.zip'
+          path: artifacts
+          merge-multiple: true
+          skip-decompress: true
+          digest-mismatch: error
+
+      - name: Publish tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          files=(artifacts/RPCS3.zip artifacts/shadPS4.zip artifacts/GoldHEN.zip)
+          members=(Amplitude.yml Amplitude.xml CUSA02480.xml)
+          for i in "${!files[@]}"; do
+            file="${files[i]}"
+            if [[ ! -f "$file" && -f "$file.zip" ]]; then
+              mv "$file.zip" "$file"
+            fi
+            unzip -tq "$file"
+            [[ "$(unzip -Z1 "$file")" == "${members[i]}" ]]
+          done
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "Amplitude patches $GITHUB_REF_NAME" "${files[@]}"

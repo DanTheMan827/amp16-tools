@@ -12,6 +12,7 @@ def image(path,sha):
     assert hashlib.sha256(raw).hexdigest()==sha,'Wrong executable '+path
     return raw
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'core'))
+from tools.version import PATCH_VERSION
 from tools.targets import PPU as ppu, read_ps3, write_ps3, identity, BASE
 unlock='Unlock All Content'
 note='Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets.'
@@ -41,7 +42,7 @@ if ps3!='-':
         NPUB31810: [ All ]
     Author: "DanTheMan827"
     Notes: "{description}"
-    Patch Version: 1.0
+    Patch Version: {PATCH_VERSION}
     Patch:
       - [ be32, 0x{site:08x}, 0x60000000 ]
 ''')
@@ -126,7 +127,7 @@ for brand,name in [('shadPS4','Amplitude_Unlock_All.xml'),('GoldHEN','CUSA02480.
     xml=ET.Element('Patch')
     ET.SubElement(ET.SubElement(xml,'TitleID'),'ID').text='CUSA02480'
     for v,(_,_,a,*_) in versions.items():
-        attr=dict(Title='Amplitude',Name=unlock,Note=note,AppVer=v,PatchVer='1.0',AppElf='eboot.bin',Author='DanTheMan827')
+        attr=dict(Title='Amplitude',Name=unlock,Note=note,AppVer=v,PatchVer=PATCH_VERSION,AppElf='eboot.bin',Author='DanTheMan827')
         if brand=='shadPS4':attr['isEnabled']='false'
         group=ET.SubElement(ET.SubElement(xml,'Metadata',**attr),'PatchList')
         ET.SubElement(group,'Line',Type='bytes',Address=f'0x{a:08x}',Value='9090')
@@ -179,7 +180,7 @@ for brand in ('shadPS4','GoldHEN'):
         for w,h in sizes:
             note='Select only one resolution. Disable all to use game defaults. Restart after changing.'
             if h>=2160:note+=' Experimental. May exceed the game graphics memory budget.'
-            attr=dict(Title='Amplitude',Name=f'Render Resolution - {w}x{h}',Note=note,AppVer=v,PatchVer='1.0',AppElf='eboot.bin',Author='DanTheMan827')
+            attr=dict(Title='Amplitude',Name=f'Render Resolution - {w}x{h}',Note=note,AppVer=v,PatchVer=PATCH_VERSION,AppElf='eboot.bin',Author='DanTheMan827')
             if brand=='shadPS4':attr['isEnabled']='false'
             group=ET.SubElement(ET.SubElement(xml,'Metadata',**attr),'PatchList')
             for addr,value in [(site,w),(site+46,h)]:

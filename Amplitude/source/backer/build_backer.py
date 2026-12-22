@@ -10,6 +10,7 @@ out=Path(__file__).resolve().parent
 title='Automatic Backer Unlock'
 note='Enable local backer status, ship and song while active. Requires original assets.'
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'core'))
+from tools.version import PATCH_VERSION
 from tools.targets import PPU as ppu, read_ps3, write_ps3, identity, site
 def read(path,sha):
     data=Path(path).read_bytes()
@@ -29,7 +30,7 @@ if ps3!='-':
     key=ppu if generate else identity(p)
     # Direct getters and the separate script dispatch paths, in status/ship/song order.
     sites=[0x7d87c4,0x7d8740,0x7d86bc,0x7dc228,0x7dc310,0x7dc3f0]
-    lines=['Version: 1.2','',ppu+':',f'  "{title}":','    Games:','      "Amplitude":','        NPUB31810: [ All ]','    Author: "DanTheMan827"',f'    Notes: "{note}"','    Patch Version: 1.0','    Patch:']
+    lines=['Version: 1.2','',ppu+':',f'  "{title}":','    Games:','      "Amplitude":','        NPUB31810: [ All ]','    Author: "DanTheMan827"',f'    Notes: "{note}"',f'    Patch Version: {PATCH_VERSION}','    Patch:']
     for i,a in enumerate(sites):
         if not generate: assert struct.unpack_from('>I',p,site(key,a)-65536)[0]==0x88630080+i%3
         lines.append(f'      - [ be32, 0x{a:08x}, 0x38600001 ]')
@@ -69,7 +70,7 @@ for brand,file in [('shadPS4','Amplitude_Backer.xml'),('GoldHEN','CUSA02480.xml'
     root=ET.Element('Patch')
     ET.SubElement(ET.SubElement(root,'TitleID'),'ID').text='CUSA02480'
     for v,(b,sites4) in data.items():
-        attr=dict(Title='Amplitude',Name=title,Note=note,Author='DanTheMan827',PatchVer='1.0',AppVer=v,AppElf='eboot.bin')
+        attr=dict(Title='Amplitude',Name=title,Note=note,Author='DanTheMan827',PatchVer=PATCH_VERSION,AppVer=v,AppElf='eboot.bin')
         if brand=='shadPS4':attr['isEnabled']='false'
         group=ET.SubElement(ET.SubElement(root,'Metadata',**attr),'PatchList')
         for a in sites4:ET.SubElement(group,'Line',Type='bytes',Address=f'0x{a:08x}',Value='eb')

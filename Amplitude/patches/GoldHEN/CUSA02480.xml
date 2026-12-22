@@ -3,7 +3,7 @@
   <TitleID>
     <ID>CUSA02480</ID>
   </TitleID>
-  <Metadata Title="Amplitude" Name="Load Loose Files" Note="Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time." Author="DanTheMan827" PatchVer="5.1" AppVer="01.00" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Load Loose Files" Note="Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.00" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x00a5db00" Value="49898424a0000000554889e54883e4f05041564889c74c89f6e8f9060000415e584889ec5dc331c08a140684d2740888" />
       <Line Type="bytes" Address="0x00a5db30" Value="140748ffc0ebf14801f8c60000c3554889fd5389d34883ec18488d7c2408e86d4cf1ff488b74240831d24889efe89e5d" />
@@ -112,29 +112,29 @@
       <Line Type="bytes" Address="0x00612aa3" Value="31c990909090" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Song Select - Faster animation" Note="Sets animation time to 50 ms." Author="DanTheMan827" PatchVer="4.0" AppVer="01.00" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Song Select - Faster animation" Note="Sets animation time to 50 ms." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.00" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x00a600a0" Value="4883ec084889dfe80a0000004883c408bfd8000000c34885ff740ac78770010000cdcc4c3dc3" />
       <Line Type="bytes" Address="0x004d640e" Value="e88d9c5800" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Song Select - Wrap at both ends" Note="Enables the native wrap flag." Author="DanTheMan827" PatchVer="4.0" AppVer="01.00" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Song Select - Wrap at both ends" Note="Enables the native wrap flag." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.00" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x00a603d0" Value="57498b7e30e8060000005fe9105cecff4885ff7407c6879c01000001c3" />
       <Line Type="bytes" Address="0x004d641e" Value="e8ad9f5800" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Unlock All Content" Note="Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Unlock All Content" Note="Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x004cb908" Value="9090" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="FPS Unlock" Note="Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="FPS Unlock" Note="Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x004cb989" Value="9090" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Automatic Backer Unlock" Note="Enable local backer status, ship and song while active. Requires original assets." Author="DanTheMan827" PatchVer="1.0" AppVer="01.00" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Automatic Backer Unlock" Note="Enable local backer status, ship and song while active. Requires original assets." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.00" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x004d0747" Value="eb" />
       <Line Type="bytes" Address="0x004d07b7" Value="eb" />
@@ -144,60 +144,60 @@
       <Line Type="bytes" Address="0x004d17f4" Value="eb" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Enable Cheats" Note="Enables the built-in cheat manager at startup. Available codes depend on the installed game data." Author="DanTheMan827" PatchVer="5.7" AppVer="01.00" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Enable Cheats" Note="Enables the built-in cheat manager at startup. Available codes depend on the installed game data." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.00" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x0064b1ea" Value="c602009090" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 1280x720" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 1280x720" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a4c61" Value="b800050000" />
       <Line Type="bytes" Address="0x008a4c8f" Value="b8d0020000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 1600x900" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 1600x900" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a4c61" Value="b840060000" />
       <Line Type="bytes" Address="0x008a4c8f" Value="b884030000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 1920x1080" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 1920x1080" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a4c61" Value="b880070000" />
       <Line Type="bytes" Address="0x008a4c8f" Value="b838040000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 2560x1440" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 2560x1440" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a4c61" Value="b8000a0000" />
       <Line Type="bytes" Address="0x008a4c8f" Value="b8a0050000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 3200x1800" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 3200x1800" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a4c61" Value="b8800c0000" />
       <Line Type="bytes" Address="0x008a4c8f" Value="b808070000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 3840x2160" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 3840x2160" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a4c61" Value="b8000f0000" />
       <Line Type="bytes" Address="0x008a4c8f" Value="b870080000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 5120x2880" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 5120x2880" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a4c61" Value="b800140000" />
       <Line Type="bytes" Address="0x008a4c8f" Value="b8400b0000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 7680x4320" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.00" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 7680x4320" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.00" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a4c61" Value="b8001e0000" />
       <Line Type="bytes" Address="0x008a4c8f" Value="b8e0100000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Load Loose Files" Note="Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time." Author="DanTheMan827" PatchVer="5.1" AppVer="01.01" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Load Loose Files" Note="Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.01" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x00a5e760" Value="49898424a0000000554889e54883e4f05041564889c74c89f6e8f9060000415e584889ec5dc331c08a140684d2740888" />
       <Line Type="bytes" Address="0x00a5e790" Value="140748ffc0ebf14801f8c60000c3554889fd5389d34883ec18488d7c2408e86d4cf1ff488b74240831d24889efe89e5d" />
@@ -306,29 +306,29 @@
       <Line Type="bytes" Address="0x006133a3" Value="31c990909090" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Song Select - Faster animation" Note="Sets animation time to 50 ms." Author="DanTheMan827" PatchVer="4.0" AppVer="01.01" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Song Select - Faster animation" Note="Sets animation time to 50 ms." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.01" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x00a60d00" Value="4883ec084889dfe80a0000004883c408bfd8000000c34885ff740ac78770010000cdcc4c3dc3" />
       <Line Type="bytes" Address="0x004d657e" Value="e87da75800" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Song Select - Wrap at both ends" Note="Enables the native wrap flag." Author="DanTheMan827" PatchVer="4.0" AppVer="01.01" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Song Select - Wrap at both ends" Note="Enables the native wrap flag." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.01" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x00a61030" Value="57498b7e30e8060000005fe9105cecff4885ff7407c6879c01000001c3" />
       <Line Type="bytes" Address="0x004d658e" Value="e89daa5800" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Unlock All Content" Note="Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Unlock All Content" Note="Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x004cba78" Value="9090" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="FPS Unlock" Note="Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="FPS Unlock" Note="Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x004cbaf9" Value="9090" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Automatic Backer Unlock" Note="Enable local backer status, ship and song while active. Requires original assets." Author="DanTheMan827" PatchVer="1.0" AppVer="01.01" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Automatic Backer Unlock" Note="Enable local backer status, ship and song while active. Requires original assets." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.01" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x004d08b7" Value="eb" />
       <Line Type="bytes" Address="0x004d0927" Value="eb" />
@@ -338,54 +338,54 @@
       <Line Type="bytes" Address="0x004d1964" Value="eb" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Enable Cheats" Note="Enables the built-in cheat manager at startup. Available codes depend on the installed game data." Author="DanTheMan827" PatchVer="5.7" AppVer="01.01" AppElf="eboot.bin">
+  <Metadata Title="Amplitude" Name="Enable Cheats" Note="Enables the built-in cheat manager at startup. Available codes depend on the installed game data." Author="DanTheMan827" PatchVer="0.1.0" AppVer="01.01" AppElf="eboot.bin">
     <PatchList>
       <Line Type="bytes" Address="0x0064baea" Value="c602009090" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 1280x720" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 1280x720" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a55e1" Value="b800050000" />
       <Line Type="bytes" Address="0x008a560f" Value="b8d0020000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 1600x900" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 1600x900" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a55e1" Value="b840060000" />
       <Line Type="bytes" Address="0x008a560f" Value="b884030000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 1920x1080" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 1920x1080" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a55e1" Value="b880070000" />
       <Line Type="bytes" Address="0x008a560f" Value="b838040000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 2560x1440" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 2560x1440" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a55e1" Value="b8000a0000" />
       <Line Type="bytes" Address="0x008a560f" Value="b8a0050000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 3200x1800" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 3200x1800" Note="Select only one resolution. Disable all to use game defaults. Restart after changing." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a55e1" Value="b8800c0000" />
       <Line Type="bytes" Address="0x008a560f" Value="b808070000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 3840x2160" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 3840x2160" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a55e1" Value="b8000f0000" />
       <Line Type="bytes" Address="0x008a560f" Value="b870080000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 5120x2880" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 5120x2880" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a55e1" Value="b800140000" />
       <Line Type="bytes" Address="0x008a560f" Value="b8400b0000" />
     </PatchList>
   </Metadata>
-  <Metadata Title="Amplitude" Name="Render Resolution - 7680x4320" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.01" PatchVer="1.0" AppElf="eboot.bin" Author="DanTheMan827">
+  <Metadata Title="Amplitude" Name="Render Resolution - 7680x4320" Note="Select only one resolution. Disable all to use game defaults. Restart after changing. Experimental. May exceed the game graphics memory budget." AppVer="01.01" PatchVer="0.1.0" AppElf="eboot.bin" Author="DanTheMan827">
     <PatchList>
       <Line Type="bytes" Address="0x008a55e1" Value="b8001e0000" />
       <Line Type="bytes" Address="0x008a560f" Value="b8e0100000" />

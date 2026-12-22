@@ -1,6 +1,7 @@
 """Build the RPCS3 patch from freestanding C and a PPU call adapter."""
 from pathlib import Path
 from contextlib import ExitStack
+from .version import PATCH_VERSION
 from .sources import c_sources
 from .features import enabled, note
 from .static import loose3, text3, resources3
@@ -191,7 +192,7 @@ def block(addr,data):
 def save(key,title,note,rows,base_rows):
     p=ROOT/'dist'/'RPCS3'
     p.mkdir(parents=True,exist_ok=True)
-    lines=['Version: 1.2','',PPU+':',f'  "{title}":','    Games:','      "Amplitude":','        NPUB31810: [ All ]','    Author: "DanTheMan827"',f'    Notes: "{note}"','    Patch Version: '+('5.0' if key=='custom_songs' else '4.0'),'    Patch:']
+    lines=['Version: 1.2','',PPU+':',f'  "{title}":','    Games:','      "Amplitude":','        NPUB31810: [ All ]','    Author: "DanTheMan827"',f'    Notes: "{note}"',f'    Patch Version: {PATCH_VERSION}','    Patch:']
     for t,a,v in rows:
         val=str(v) if t=='calloc' else f'0x{v:08x}'
         lines.append(f'      - [ {t}, 0x{a:08x}, {val} ]')

@@ -2,13 +2,13 @@
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from source.core.tools.version import PATCH_VERSION as VERSION
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '5.7'
 DEST = ROOT/'build/dist'
 FILES = ('RPCS3/Amplitude.yml','shadPS4/Amplitude.xml','GoldHEN/CUSA02480.xml')
 PROJECT = ('Makefile','config.mk.example','.gitignore','README.md','requirements.txt',
-           'build.py','combine_rpc.py','package.py')
+           '.github/workflows/build-patches.yml','build.py','combine_rpc.py','package.py')
 
 
 def archive(kind, files):

@@ -8,6 +8,8 @@ Use the files in **patches/** to play. The **source/** folder contains the C cod
 | shadPS4 | `patches/shadPS4/Amplitude.xml` | CUSA02480, 01.00 or 01.01 |
 | GoldHEN | `patches/GoldHEN/CUSA02480.xml` | CUSA02480, 01.00 or 01.01 |
 
+Local builds use `0.1.0` from `source/core/tools/version.py`. Pushing a tag such as `v1.2.3` publishes the three loader ZIPs with patch version `1.2.3`. The workflow changes only the packaged copies.
+
 Back up your current patches and save data. Use a supported executable, remove older copies of these patches from active patch directories and cold boot after changes. Restore your backup to roll back.
 
 ## PS4 installation
@@ -54,7 +56,7 @@ This optional patch clears the game's `disable_cheats` setting during initializa
 
 The game data supplies the cheat definitions. The patch adds no new menu, codes or key mappings. If the retail data lacks the required cheat configuration, startup may fail or no codes may be available. Disable the patch and cold boot to restore normal startup. Native cheat-use tracking remains intact. Branch behavior has been simulated. No live code sequence has been confirmed.
 
-## Load Loose Files (PS4 5.1, PS3 5.4)
+## Load Loose Files
 
 Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time.
 

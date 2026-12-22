@@ -8,7 +8,7 @@ PPU-9cff2295ee144926f6ca3d10bca94d1f70b955ce:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enable local backer status, ship and song while active. Requires original assets."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007d87c4, 0x38600001 ]
       - [ be32, 0x007d8740, 0x38600001 ]
@@ -23,7 +23,7 @@ PPU-9cff2295ee144926f6ca3d10bca94d1f70b955ce:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enables the built-in cheat manager at startup. Available codes depend on the installed game data."
-    Patch Version: 5.7
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x001747a4, 0x38000000 ]
       - [ be32, 0x001747a8, 0x98050000 ]
@@ -34,7 +34,7 @@ PPU-9cff2295ee144926f6ca3d10bca94d1f70b955ce:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007dc9f8, 0x60000000 ]
   "Unlock All Content":
@@ -44,7 +44,7 @@ PPU-9cff2295ee144926f6ca3d10bca94d1f70b955ce:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007dc944, 0x60000000 ]
   "Load Loose Files":
@@ -54,7 +54,7 @@ PPU-9cff2295ee144926f6ca3d10bca94d1f70b955ce:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x00179090, 0x48000054 ]
       - [ be32, 0x0019910c, 0x48000080 ]
@@ -1724,7 +1724,7 @@ PPU-9cff2295ee144926f6ca3d10bca94d1f70b955ce:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "50 ms per step."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ calloc, 0x007eae9c, 62 ]
       - [ be32, 0x00000000, 0x7c0802a6 ]
@@ -1796,7 +1796,7 @@ PPU-9cff2295ee144926f6ca3d10bca94d1f70b955ce:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enables the native wrap flag."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ calloc, 0x007eaea0, 61 ]
       - [ be32, 0x00000000, 0x7c0802a6 ]
@@ -1869,7 +1869,7 @@ PPU-a29808118bb35b2a118c252d2a536a5168444f34:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enable local backer status, ship and song while active. Requires original assets."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007d87c4, 0x38600001 ]
       - [ be32, 0x007d8740, 0x38600001 ]
@@ -1884,7 +1884,7 @@ PPU-a29808118bb35b2a118c252d2a536a5168444f34:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enables the built-in cheat manager at startup. Available codes depend on the installed game data."
-    Patch Version: 5.7
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x001747a4, 0x38000000 ]
       - [ be32, 0x001747a8, 0x98050000 ]
@@ -1895,7 +1895,7 @@ PPU-a29808118bb35b2a118c252d2a536a5168444f34:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007dc9f8, 0x60000000 ]
   "Unlock All Content":
@@ -1905,7 +1905,7 @@ PPU-a29808118bb35b2a118c252d2a536a5168444f34:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007dc944, 0x60000000 ]
   "Load Loose Files":
@@ -1915,7 +1915,7 @@ PPU-a29808118bb35b2a118c252d2a536a5168444f34:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x00179090, 0x48000054 ]
       - [ be32, 0x0019910c, 0x48000080 ]
@@ -3585,7 +3585,7 @@ PPU-a29808118bb35b2a118c252d2a536a5168444f34:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "50 ms per step."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ calloc, 0x007eae9c, 62 ]
       - [ be32, 0x00000000, 0x7c0802a6 ]
@@ -3657,7 +3657,7 @@ PPU-a29808118bb35b2a118c252d2a536a5168444f34:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enables the native wrap flag."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ calloc, 0x007eaea0, 61 ]
       - [ be32, 0x00000000, 0x7c0802a6 ]
@@ -3730,7 +3730,7 @@ PPU-f47e64f348897aac071b44277cbb3f452c946816:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enable local backer status, ship and song while active. Requires original assets."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007d83ac, 0x38600001 ]
       - [ be32, 0x007d8328, 0x38600001 ]
@@ -3745,7 +3745,7 @@ PPU-f47e64f348897aac071b44277cbb3f452c946816:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enables the built-in cheat manager at startup. Available codes depend on the installed game data."
-    Patch Version: 5.7
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x001743b4, 0x38000000 ]
       - [ be32, 0x001743b8, 0x98050000 ]
@@ -3756,7 +3756,7 @@ PPU-f47e64f348897aac071b44277cbb3f452c946816:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007dc5e0, 0x60000000 ]
   "Unlock All Content":
@@ -3766,7 +3766,7 @@ PPU-f47e64f348897aac071b44277cbb3f452c946816:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007dc52c, 0x60000000 ]
   "Load Loose Files":
@@ -3776,7 +3776,7 @@ PPU-f47e64f348897aac071b44277cbb3f452c946816:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x00178ca0, 0x48000054 ]
       - [ be32, 0x00198cf4, 0x48000080 ]
@@ -5446,7 +5446,7 @@ PPU-f47e64f348897aac071b44277cbb3f452c946816:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "50 ms per step."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ calloc, 0x007eaa84, 62 ]
       - [ be32, 0x00000000, 0x7c0802a6 ]
@@ -5518,7 +5518,7 @@ PPU-f47e64f348897aac071b44277cbb3f452c946816:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enables the native wrap flag."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ calloc, 0x007eaa88, 61 ]
       - [ be32, 0x00000000, 0x7c0802a6 ]
@@ -5591,7 +5591,7 @@ PPU-0331b4910b3ef76a6e55b9b4c69ae7eaed3a79fb:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enable local backer status, ship and song while active. Requires original assets."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007d87c4, 0x38600001 ]
       - [ be32, 0x007d8740, 0x38600001 ]
@@ -5606,7 +5606,7 @@ PPU-0331b4910b3ef76a6e55b9b4c69ae7eaed3a79fb:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enables the built-in cheat manager at startup. Available codes depend on the installed game data."
-    Patch Version: 5.7
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x001747a4, 0x38000000 ]
       - [ be32, 0x001747a8, 0x98050000 ]
@@ -5617,7 +5617,7 @@ PPU-0331b4910b3ef76a6e55b9b4c69ae7eaed3a79fb:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007dc9f8, 0x60000000 ]
   "Unlock All Content":
@@ -5627,7 +5627,7 @@ PPU-0331b4910b3ef76a6e55b9b4c69ae7eaed3a79fb:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Use the game unlock_all option at startup. Includes the local backer checks. Requires installed assets."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x007dc944, 0x60000000 ]
   "Load Loose Files":
@@ -5637,7 +5637,7 @@ PPU-0331b4910b3ef76a6e55b9b4c69ae7eaed3a79fb:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ be32, 0x00179090, 0x48000054 ]
       - [ be32, 0x0019910c, 0x48000080 ]
@@ -7307,7 +7307,7 @@ PPU-0331b4910b3ef76a6e55b9b4c69ae7eaed3a79fb:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "50 ms per step."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ calloc, 0x007eae9c, 62 ]
       - [ be32, 0x00000000, 0x7c0802a6 ]
@@ -7379,7 +7379,7 @@ PPU-0331b4910b3ef76a6e55b9b4c69ae7eaed3a79fb:
         NPEB02398: [ All ]
     Author: "DanTheMan827"
     Notes: "Enables the native wrap flag."
-    Patch Version: 5.5
+    Patch Version: 0.1.0
     Patch:
       - [ calloc, 0x007eaea0, 61 ]
       - [ be32, 0x00000000, 0x7c0802a6 ]

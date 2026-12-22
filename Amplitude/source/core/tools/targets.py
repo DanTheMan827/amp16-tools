@@ -1,4 +1,5 @@
 """Known Amplitude PS3 executable identities and RPCS3 patch serialization."""
+from .version import PATCH_VERSION
 import hashlib
 import struct
 from pathlib import Path
@@ -61,12 +62,12 @@ def translate(key,rows):
         out.append((op,dest,value))
     return out
 
-def write_ps3(path,text,base_rows=None,*,version="5.5"):
+def write_ps3(path,text,base_rows=None):
     import yaml
     header,body=text.split(PPU+':\n',1)
     meta,patch=body.split('    Patch:\n',1)
     meta=meta.split('    Patch Version:')[0].replace('        NPUB31810: [ All ]','        NPUB31810: [ All ]\n        NPEB02398: [ All ]')
-    meta+=f'    Patch Version: {version}\n    Patch:\n'
+    meta+=f'    Patch Version: {PATCH_VERSION}\n    Patch:\n'
     if base_rows is None:
         rows=yaml.safe_load(patch)
         assert all(op=='be32' and a for op,a,x in rows)
