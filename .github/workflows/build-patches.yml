@@ -1,0 +1,80 @@
+name: Build Amplitude patches
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amplitude-patches-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Locate the patch project
+        id: project
+        run: |
+          for dir in . Amplitude; do
+            if [[ -f "$dir/Makefile" && -f "$dir/package.py" && -f "$dir/requirements.txt" ]]; then
+              echo "dir=$dir" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::error::Expected the Amplitude source at the repository root or in Amplitude/"
+          exit 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: ${{ steps.project.outputs.dir }}/requirements.txt
+
+      - name: Install build dependencies
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential binutils
+          python -m pip install -r requirements.txt
+
+      - name: Build, test and package PS3 and PS4 patches
+        id: package
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: |
+          make -j"$(nproc)" package
+          shopt -s nullglob
+          patches=(build/dist/Amplitude_Patches_*.zip)
+          sources=(build/dist/Amplitude_Source_and_Patches_*.zip)
+          if (( ${#patches[@]} != 1 || ${#sources[@]} != 1 )); then
+            echo "::error::Expected one patches ZIP and one source ZIP"
+            exit 1
+          fi
+          echo "patches=$PWD/${patches[0]}" >> "$GITHUB_OUTPUT"
+          echo "sources=$PWD/${sources[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload patches
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.package.outputs.patches }}
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload source and patches
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.package.outputs.sources }}
+          archive: false
+          if-no-files-found: error

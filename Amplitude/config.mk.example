@@ -1,0 +1,9 @@
+# Optional. Only make verify and verify-ps3/verify-ps4 use the game paths.
+# Copy this file to config.mk. Paths can be absolute or relative to the project.
+# Use literal paths without shell quotes. Spaces are supported.
+ELF  := inputs/EBOOT.elf
+V100 := inputs/01.00/eboot.bin
+V101 := inputs/01.01/eboot.bin
+
+# PYTHON := .venv/bin/python
+# CC := gcc

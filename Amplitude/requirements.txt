@@ -1,0 +1,4 @@
+ziglang==0.13.0
+pyelftools==0.33
+unicorn==2.1.4
+PyYAML==6.0.2
