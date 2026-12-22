@@ -1,9 +1,0 @@
-/config.mk
-/inputs/
-/build/
-/rebuilt/
-/.venv/
-__pycache__/
-*.pyc
-/source/core/build/
-/source/core/dist/

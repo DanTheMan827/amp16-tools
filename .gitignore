@@ -1,0 +1,11 @@
+Amplitude/config.mk
+Amplitude/inputs/
+Amplitude/build/
+Amplitude/rebuilt/
+Amplitude/.venv/
+__pycache__/
+*.pyc
+Amplitude/source/core/build/
+Amplitude/source/core/dist/
+SHA256SUMS
+Amplitude/patches
