@@ -14,7 +14,8 @@ VERS={
  '01.01':(0x3f6010,0x4d657e,0x926c50,0x5b131b,0xa5e760,
  '02725f42ac93e7857be5febc9719289f0104908f03aa66c7801615ce8ea35cdc')}
 # Each start is an existing wrapper boundary inside the supplied FMOD cave.
-REGIONS={'registration':(0,0x20a0),'preview':(0x20a0,0x21b0),'speed':(0x25a0,0x28d0),'wrap':(0x28d0,0x2b00)}
+REGIONS={'registration':(0,0x20a0),'preview':(0x20a0,0x21b0),'text_dta':(0x21b0,0x25a0),'speed':(0x25a0,0x28d0),'wrap':(0x28d0,0x2b00)}
+DTA_SITE={'01.00':0x629d2a,'01.01':0x62a62a}
 LABELS={'speed':('Song Select - Faster animation','Sets animation time to 50 ms.'),
         'wrap':('Song Select - Wrap at both ends','Enables the native wrap flag.')}
 def call(addr,target):
@@ -39,17 +40,19 @@ def compile_one(v,k):
         first='amp_entry'
     elif k=='preview':
         first='last_event_tick'
+    elif k=='text_dta':
+        first='amp_dta'
     else:
         first='init'
         options.append('-DSET_'+k.upper())
     adapter='registration.S' if k=='registration' else 'ui.S'
     if 'AMP_OBJECTS' in os.environ:
         directory = Path(os.environ['AMP_OBJECTS'])/'ps4'/k
-        if k!='preview':
+        if k not in ('preview','text_dta'):
             objs.append(directory/'entry.o')
         objs.extend(directory/(Path(c).stem+'.o') for c in c_sources('ps4',k))
     else:
-        if k!='preview':
+        if k not in ('preview','text_dta'):
             run(cc,*options,SRC/'ps4'/adapter,'-o','entry.o')
             objs.append('entry.o')
         for source in c_sources('ps4',k):
@@ -84,6 +87,12 @@ SECTIONS {{
         # Replace the identity call and both unchecked loads. The existing
         # signed max comparison still consumes eax and updates r13d.
         lines.append((preview,call(preview,start)+b'\x90'*7))
+    elif k=='text_dta':
+        # Supply the DataResource in rdi instead of only its path. Preserve
+        # the shared timestamp fixes for other users of the resource resolver.
+        a=DTA_SITE[v]
+        lines.extend([(a-29,bytes.fromhex('4c89e79090')),(a,call(a,start))])
+        lines.extend(simple4[v,'text_dta'][2])
     else:
         init=site+{'speed':0,'wrap':16}[k]
         lines.append((init,call(init,start)))
@@ -98,6 +107,9 @@ def verify(v,groups,raw):
                 0x40f4f7:bytes.fromhex('49898424a0000000'),
                 preview:bytes.fromhex('e8004c0000488b40088b40f84139c5440f4ce8'),
                 preview+5+0x4c00:bytes.fromhex('4889f8c3')}
+        a=DTA_SITE[v]
+        checks[a-29]=bytes.fromhex('498b7c2408')
+        checks[a]=call(a,0x6129b0 if v=='01.00' else 0x6132b0)+bytes.fromhex('84c00f84c8010000')
         for first,last in REGIONS.values():checks[cave+first]=bytes.fromhex('554889e5')
         for a,b in checks.items():assert raw[a-delta:a-delta+len(b)]==b,hex(a)
     used=set()

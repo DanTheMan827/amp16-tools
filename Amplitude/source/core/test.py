@@ -13,3 +13,4 @@ if 'registration' in enabled('ps4'):
     runpy.run_path('tests/pfs.py')
 runpy.run_path('tests/hooks.py')
 runpy.run_path('tests/features.py')
+runpy.run_path('tests/dta.py')

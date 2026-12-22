@@ -48,7 +48,7 @@ REG := registration.o scan.o io.o
 PS3 := $(addprefix $(OBJ)/ps3/, $(addprefix registration/,entry.o $(REG)) \
        preview/entry.o preview/preview.o speed/entry.o speed/scroll.o wrap/entry.o wrap/scroll.o)
 PS4 := $(addprefix $(OBJ)/ps4/, $(addprefix registration/,entry.o $(REG) pfs.o) \
-       preview/preview.o speed/entry.o speed/scroll.o wrap/entry.o wrap/scroll.o)
+       text_dta/dta.o preview/preview.o speed/entry.o speed/scroll.o wrap/entry.o wrap/scroll.o)
 $(OBJ)/ps3/speed/entry.o: EXTRA += -DCONTINUE=0x7eaea0
 $(OBJ)/ps3/wrap/entry.o: EXTRA += -DCONTINUE=0x7eaea4
 $(filter %/speed/entry.o %/speed/scroll.o,$(PS3) $(PS4)): EXTRA += -DSET_SPEED
@@ -67,6 +67,7 @@ $(OBJ)/$(1)/speed/entry.o $(OBJ)/$(1)/wrap/entry.o: $(SRC)/$(1)/ui.S
 $(OBJ)/$(1)/speed/scroll.o $(OBJ)/$(1)/wrap/scroll.o: $(SRC)/scroll.c
 endef
 $(foreach cpu,ps3 ps4,$(eval $(call sources,$(cpu))))
+$(OBJ)/ps4/text_dta/dta.o: $(SRC)/ps4/dta.c
 $(OBJ)/ps4/registration/pfs.o: $(SRC)/ps4/pfs.c
 $(OBJ)/ps3/preview/entry.o: $(SRC)/ps3/preview.S
 

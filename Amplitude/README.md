@@ -58,9 +58,18 @@ The game data supplies the cheat definitions. The patch adds no new menu, codes 
 
 ## Load Loose Files
 
+On PS4, the synchronous DataResource loader prefers the compiled DTB. When it
+is absent, the patch tries the logical text path and then the compiled file’s
+sibling without the final `_dta_ps4`. For example, remove or move
+`ps4/config/amplitude.dta_dta_ps4` to use `config/amplitude.dta` or
+`ps4/config/amplitude.dta`. This applies to all names handled by this loader.
+It uses the game’s runtime parser and skips the Holmes cache write and reload.
+Keep backups and preserve the directory structure for includes. Other resource
+types and PS3 retain their previous behavior.
+
 Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time.
 
-Enable Load Loose Files only with the game's extracted data in its original directory structure. Keep the original DTBs and platform-specific resources. Registration, loose files, empty preview event handling, source resource fallback and text DTA fallback share one toggle. No SPRX is required.
+Enable Load Loose Files only with the game's extracted data in its original directory structure. Keep platform-specific resources and any DTBs you do not want to replace. Registration, loose files, empty preview event handling, source resource fallback and text DTA fallback share one toggle. No SPRX is required.
 
 - PS3 uses `/dev_hdd0/game/<TITLE_ID>/USRDIR/ps3/custom_songs/`.
 - PS4 uses `/app0/ps4/custom_songs/` on the active mount.
