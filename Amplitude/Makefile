@@ -45,10 +45,13 @@ XFLAGS := -DAMP_PS4 -Os $(COMMON) -fvisibility=hidden -fno-stack-clash-protectio
           -fcf-protection=none -fno-asynchronous-unwind-tables -fno-unwind-tables \
           -mno-red-zone -mno-avx
 REG := registration.o scan.o io.o
-PS3 := $(addprefix $(OBJ)/ps3/, $(addprefix registration/,entry.o $(REG)) \
+PS3 := $(addprefix $(OBJ)/ps3/, $(addprefix registration/,entry.o $(REG)) $(addprefix refresh/,entry.o $(REG)) \
+       text_dta/entry.o text_dta/dta.o \
        preview/entry.o preview/preview.o speed/entry.o speed/scroll.o wrap/entry.o wrap/scroll.o)
 PS4 := $(addprefix $(OBJ)/ps4/, $(addprefix registration/,entry.o $(REG) pfs.o) \
        text_dta/dta.o preview/preview.o speed/entry.o speed/scroll.o wrap/entry.o wrap/scroll.o)
+# The PS3 boot payload omits the refresh code, which has its own payload.
+$(OBJ)/ps3/registration/%: EXTRA += -DAMP_BOOT_ONLY
 $(OBJ)/ps3/speed/entry.o: EXTRA += -DCONTINUE=0x7eaea0
 $(OBJ)/ps3/wrap/entry.o: EXTRA += -DCONTINUE=0x7eaea4
 $(filter %/speed/entry.o %/speed/scroll.o,$(PS3) $(PS4)): EXTRA += -DSET_SPEED
@@ -67,7 +70,12 @@ $(OBJ)/$(1)/speed/entry.o $(OBJ)/$(1)/wrap/entry.o: $(SRC)/$(1)/ui.S
 $(OBJ)/$(1)/speed/scroll.o $(OBJ)/$(1)/wrap/scroll.o: $(SRC)/scroll.c
 endef
 $(foreach cpu,ps3 ps4,$(eval $(call sources,$(cpu))))
-$(OBJ)/ps4/text_dta/dta.o: $(SRC)/ps4/dta.c
+$(OBJ)/ps3/refresh/entry.o: $(SRC)/ps3/refresh.S
+$(OBJ)/ps3/refresh/registration.o: $(SRC)/registration.c
+$(OBJ)/ps3/refresh/scan.o: $(SRC)/ps3/scan.c
+$(OBJ)/ps3/refresh/io.o: $(SRC)/ps3/io.c
+$(OBJ)/ps3/text_dta/entry.o: $(SRC)/ps3/text_dta.S
+$(OBJ)/ps3/text_dta/dta.o $(OBJ)/ps4/text_dta/dta.o: $(SRC)/dta.c
 $(OBJ)/ps4/registration/pfs.o: $(SRC)/ps4/pfs.c
 $(OBJ)/ps3/preview/entry.o: $(SRC)/ps3/preview.S
 
@@ -87,7 +95,7 @@ $(WORK)/%: source/% | build/tmp
 stage = $(patsubst source/%,$(WORK)/%,$(1))
 TOOLS := $(call stage,$(wildcard source/core/tools/*.py) source/core/build.py $(SRC)/features.h)
 TESTS := $(call stage,source/core/test.py $(wildcard source/core/tests/*.py source/core/tests/*.c \
-         source/core/tests/fixture/ps4/custom_songs/sample/* $(SRC)/*.[ch] $(SRC)/ps4/*.[ch] $(SRC)/ps3/*.[hS]))
+         source/core/tests/fixture/ps4/custom_songs/sample/* $(SRC)/*.[ch] $(SRC)/ps4/*.[chS] $(SRC)/ps3/*.[hcS]))
 build/core-ps3.stamp: $(PS3) $(TOOLS)
 	"$(PYTHON)" $(WORK)/core/build.py ps3
 	@touch $@

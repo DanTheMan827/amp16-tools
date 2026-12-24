@@ -58,18 +58,35 @@ The game data supplies the cheat definitions. The patch adds no new menu, codes 
 
 ## Load Loose Files
 
-On PS4, the synchronous DataResource loader prefers the compiled DTB. When it
-is absent, the patch tries the logical text path and then the compiled file’s
-sibling without the final `_dta_ps4`. For example, remove or move
+The PS3 and PS4 versions have the same features.
+
+The synchronous DataResource loader prefers the compiled DTB. When it is
+absent, the patch tries the logical text path and then the compiled file’s
+sibling without the final `_dta_ps3` or `_dta_ps4`. For example, remove or move
 `ps4/config/amplitude.dta_dta_ps4` to use `config/amplitude.dta` or
-`ps4/config/amplitude.dta`. This applies to all names handled by this loader.
-It uses the game’s runtime parser and skips the Holmes cache write and reload.
-Keep backups and preserve the directory structure for includes. Other resource
-types and PS3 retain their previous behavior.
+`ps4/config/amplitude.dta` (on PS3, `ps3/config/amplitude.dta_dta_ps3`). This
+applies to all names handled by this loader. It uses the game’s runtime parser
+and skips the Holmes cache write and reload. Keep backups and preserve the
+directory structure for includes. Other resource types keep their previous
+behavior.
+
+Custom songs are scanned at boot and again every time the song select opens,
+so you can add, edit or remove song folders while the game sits on the title
+screen. Each rescan:
+
+- registers new folders;
+- replaces a song whose metadata (`.moggsong`) changed, for example a new title;
+- unregisters songs whose folder was removed or no longer passes the checks.
+
+A rescan that cannot list the whole folder (missing folder, read error or a
+malformed listing) changes nothing. To remove every custom song, leave the
+`custom_songs` folder empty instead of deleting it. Changing only the `.mogg`
+or `.mid` of an existing song does not count as a change; the game reads those
+when the song is played. Retail songs are never touched.
 
 Loads game data that has been unpacked from .hdr/ark files and adds the ability to load loose songs from a new `custom_songs` directory.  This also allows loading of certain resources directly rather than needing to be serialized ahead of time.
 
-Enable Load Loose Files only with the game's extracted data in its original directory structure. Keep platform-specific resources and any DTBs you do not want to replace. Registration, loose files, empty preview event handling, source resource fallback and text DTA fallback share one toggle. No SPRX is required.
+Enable Load Loose Files only with the game's extracted data in its original directory structure. Keep platform-specific resources and any DTBs you do not want to replace. Registration, the song select rescan, loose files, empty preview event handling, source resource fallback and text DTA fallback share one toggle. No SPRX is required.
 
 - PS3 uses `/dev_hdd0/game/<TITLE_ID>/USRDIR/ps3/custom_songs/`.
 - PS4 uses `/app0/ps4/custom_songs/` on the active mount.
@@ -125,7 +142,7 @@ The top-level build keeps the shipped patches intact. Packages omit the local co
 | Makefile | Compile C and assembly and track dependencies for each console |
 | build.py | Validate inputs, merge patches by version and check for overlapping writes |
 | package.py | Package generated patches and source |
-| source/core/src/features.h | Five independent C switches for Load Loose Files. Set any to 0 and rebuild. |
+| source/core/src/features.h | Six C switches for Load Loose Files. Set any to 0 and rebuild. The rescan needs registration. |
 | source/core/src/ | Registration, folder scanning, PFS parsing, preview guard, UI settings and platform bridges |
 | source/core/tools/ | Compilation, linking, static loader edits and patch output |
 | source/core/tests/ | Host mocks, synthetic fixtures, switch combinations and instruction simulation |

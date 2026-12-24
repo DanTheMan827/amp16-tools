@@ -1,4 +1,5 @@
 #include "../io.h"
+#include "../registration.h"
 
 int is_file(const char *path) {
     unsigned char st[0x80];
@@ -48,5 +49,19 @@ int commit(DataArray *u,DataArray *c,DataArray *w,DataNode *rn){
         game_Free(a[i]->size*sizeof(DataNode),a[i]->nodes,"DataNodes");
         a[i]->nodes=next[i]; a[i]->size++;
     }
+    return 1;
+}
+/* Same allocator and sizes as commit. Release the removed array last. */
+int remove_node(DataArray *a, int i) {
+    size_t n = a->size;
+    DataNode *next = game_Alloc((n - 1) * sizeof(DataNode), "DataNodes", 0);
+    if (!next) return 0;
+    DataNode gone = a->nodes[i];
+    memcpy(next, a->nodes, i * sizeof(DataNode));
+    memcpy(next + i, a->nodes + i + 1, (n - 1 - i) * sizeof(DataNode));
+    game_Free(n * sizeof(DataNode), a->nodes, "DataNodes");
+    a->nodes = next;
+    a->size--;
+    if (gone.type == T_ARRAY) release_array((DataArray *)gone.v.p);
     return 1;
 }

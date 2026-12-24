@@ -20,7 +20,7 @@ typedef struct DataArray {
 typedef struct { unsigned char type, length; char name[256]; } Dirent;
 _Static_assert(sizeof(DataNode)==8 && sizeof(DataArray)==16, "wrong engine layout");
 _Static_assert(__builtin_offsetof(DataArray,size)==12, "wrong size offset");
-enum { T_INT=0, T_FLOAT=1, T_SYM=5, T_UNH=6, T_ARRAY=16, T_STRING=18 };
+enum { T_INT=0, T_FLOAT=1, T_SYM=5, T_UNH=6, T_ARRAY=16, T_COMMAND=17, T_STRING=18, T_PROPERTY=19 };
 
 extern void game_Symbol(const char **out,const char *s);
 extern DataArray *game_FindArray(DataArray *a,const char *sym,int fail);
@@ -29,6 +29,7 @@ extern const char *game_NodeStr(DataNode *node);
 extern void game_DataArrayDtor(DataArray *a);
 extern void game_PoolFree(size_t bytes,void *p,const char *tag);
 extern void game_Resize(DataArray *a,int size);
+extern DataArray *game_SystemConfig(void);
 extern void tty(const char *);
 extern int fs_open(const char *,int,int *,void *,int);
 extern int fs_read(int,void *,unsigned,u64 *);

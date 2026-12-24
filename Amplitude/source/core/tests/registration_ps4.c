@@ -63,6 +63,8 @@ void game_DataArrayDtor(DataArray *a) {
     free(a->nodes);
 }
 void game_PoolFree(size_t sz, void *p, const char *name) { free(p); }
+static DataArray *config_root;
+DataArray *game_SystemConfig(void) { return config_root; }
 void *game_Alloc(size_t sz, const char *name, int f) { return malloc(sz); }
 void game_Free(size_t sz, void *p, const char *name) { free(p); }
 /* ---- fs: map /app0 -> $APP0 ---- */
@@ -114,7 +116,38 @@ int main(void) {
     game_DataReadString(&cfg, "(db (songs (World1 (WETWARE (mogg_path wetware.mogg) (type 0)))) (unlock_tokens (ALLTHETIME song_allthetime unlock_extra unlock_extra_desc \"ui/textures/black_square.png\" CAMPVO_song_extra)) (campaign (beat_num 0 kUnlockArena WETWARE)))");
     const char *s; game_Symbol(&s, "db"); DataArray *db = game_FindArray(cfg, s, 0);
     game_Symbol(&s, "songs"); DataArray *songs = game_FindArray(db, s, 0);
+    config_root = cfg;
     amp_main(songs, db);
+    if (getenv("REFRESH_STEPS")) {
+        /* Each step swaps in another song tree and directory listing. */
+        int steps = atoi(getenv("REFRESH_STEPS"));
+        for (int i = 1; i <= steps; i++) {
+            char key[32];
+            snprintf(key, sizeof key, "APP0_%d", i); setenv("APP0", getenv(key), 1);
+            snprintf(key, sizeof key, "PFS_INPUT_%d", i); setenv("PFS_INPUT", getenv(key), 1);
+            amp_refresh();
+            const char *n;
+            game_Symbol(&n, "World1"); DataArray *w = game_FindArray(songs, n, 0);
+            game_Symbol(&n, "unlock_tokens"); DataArray *u = game_FindArray(db, n, 0);
+            game_Symbol(&n, "campaign"); DataArray *c = game_FindArray(db, n, 0);
+            printf("STATE %d world", i);
+            for (int k = 1; k < w->size; k++) printf(" %s", ((DataArray *)w->nodes[k].v.p)->nodes[0].v.s);
+            printf(" unlock");
+            for (int k = 1; k < u->size; k++) {
+                DataArray *e = u->nodes[k].v.p;
+                printf(" %s=%s", e->nodes[0].v.s, e->nodes[1].v.s);
+            }
+            printf(" campaign");
+            for (int k = 1; k < c->size; k++) {
+                DataArray *e = c->nodes[k].v.p;
+                printf(" %s", e->nodes[e->size - 1].v.s);
+            }
+            printf(" refs");
+            for (int k = 1; k < w->size; k++) printf(" %d", ((DataArray *)w->nodes[k].v.p)->refs);
+            printf("\n");
+        }
+        return 0;
+    }
     amp_main(songs, db);   /* second run must report "already registered" */
     fflush(stdout); if (getenv("AMP_NOREPORT")) return 0;
     game_Symbol(&s, "World1"); DataArray *w = game_FindArray(songs, s, 0);

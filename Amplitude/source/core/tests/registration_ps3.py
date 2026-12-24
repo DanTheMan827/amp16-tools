@@ -101,7 +101,7 @@ def run(base,short=False,missing=False,region=1):
         elif k=='game_PoolFree':assert a==16 and text(c)=='DataArray'
         else:raise AssertionError(k)
         return 0
-    addresses={site(key,int(a,16)):s for s,a in re.findall(r'^bridge (\w+),(0x\w+)',(ROOT/'src/ps3/registration.S').read_text(),re.M)}
+    addresses={site(key,int(a,16)):s for s,a in re.findall(r'^bridge (\w+),(0x\w+)',(ROOT/'src/ps3/bridges.h').read_text(),re.M)}
     def step(u,pc,size,user):
         if pc in addresses:
             result=call(addresses[pc])
@@ -142,9 +142,9 @@ for key in [PPU,BASE]:
     hook=site(key,0x70ceac)
     image,entry,stubs=payload('registration',key=key)
     rows=next(iter(yaml.safe_load((ROOT/'dist/RPCS3/custom_songs.yml').read_text())[key].values()))['Patch']
-    rows=rows[rows.index(['calloc',hook,len(image)//4]):]
-    assert rows[0]==['calloc',hook,len(image)//4]
-    assert b''.join(struct.pack('>I',v) for t,a,v in rows[1:] if t=='be32' and a==0)==image
+    rows=rows[rows.index(['calloc',hook,len(image)//4])+1:]
+    end=next((i for i,r in enumerate(rows) if r[0]=='calloc'),len(rows))
+    assert b''.join(struct.pack('>I',v) for t,a,v in rows[:end] if t=='be32' and a==0)==image
     for region in [1,5]:
         for base in (0x1080000,0x1620000): run(base,region=region)
         run(0x1080000,missing=True,region=region)

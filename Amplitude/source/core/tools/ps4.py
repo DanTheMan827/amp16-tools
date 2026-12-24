@@ -16,12 +16,15 @@ VERS={
 # Each start is an existing wrapper boundary inside the supplied FMOD cave.
 REGIONS={'registration':(0,0x20a0),'preview':(0x20a0,0x21b0),'text_dta':(0x21b0,0x25a0),'speed':(0x25a0,0x28d0),'wrap':(0x28d0,0x2b00)}
 DTA_SITE={'01.00':0x629d2a,'01.01':0x62a62a}
+# Song select calls the world list builder here. Load Loose Files rescans first.
+REFRESH_SITE={'01.00':0x4d64a9,'01.01':0x4d6619}
+WORLD_LIST=0x40db70
 LABELS={'speed':('Song Select - Faster animation','Sets animation time to 50 ms.'),
         'wrap':('Song Select - Wrap at both ends','Enables the native wrap flag.')}
 def call(addr,target):
     return b'\xe8'+struct.pack('<i',target-addr-5)
 
-def compile_one(v,k):
+def compile_one(v,k,refresh=False):
     delta,site,ctor,preview,cave,sha=VERS[v]
     start,end=[cave+i for i in REGIONS[k]]
     name='10'+v[-1]
@@ -82,7 +85,12 @@ SECTIONS {{
     syms={s.split()[2]:int(s.split()[0],16) for s in run('nm','patch.elf').splitlines() if len(s.split())==3}
     assert syms[first]==start and 0<len(code)<=end-start
     lines=[(start+i,code[i:i+48]) for i in range(0,len(code),48)]
-    if k=='registration':lines.append((0x40f4f7,call(0x40f4f7,start)+b'\x90'*3))
+    if k=='registration':
+        lines.append((0x40f4f7,call(0x40f4f7,start)+b'\x90'*3))
+        assert ('amp_refresh_entry' in syms)==refresh
+        if refresh:
+            a=REFRESH_SITE[v]
+            lines.append((a,call(a,syms['amp_refresh_entry'])))
     elif k=='preview':
         # Replace the identity call and both unchecked loads. The existing
         # signed max comparison still consumes eax and updates r13d.
@@ -107,6 +115,7 @@ def verify(v,groups,raw):
                 0x40f4f7:bytes.fromhex('49898424a0000000'),
                 preview:bytes.fromhex('e8004c0000488b40088b40f84139c5440f4ce8'),
                 preview+5+0x4c00:bytes.fromhex('4889f8c3')}
+        checks[REFRESH_SITE[v]]=call(REFRESH_SITE[v],WORLD_LIST)
         a=DTA_SITE[v]
         checks[a-29]=bytes.fromhex('498b7c2408')
         checks[a]=call(a,0x6129b0 if v=='01.00' else 0x6132b0)+bytes.fromhex('84c00f84c8010000')
@@ -141,6 +150,7 @@ def make_groups(v,keys,images):
     if keys:
         writes=[]
         for key in keys:
+            if key=='refresh':continue  # part of the registration image
             writes.extend(images[key] if key in REGIONS else simple4[v,key][2])
         groups['custom_songs']=('Load Loose Files',note(keys),writes)
     for key in LABELS:
@@ -151,7 +161,7 @@ def all_patches(versions,images):
     keys=enabled('ps4')
     allgroups={}
     for v in versions:
-        code={k:compile_one(v,k) for k in REGIONS if k in keys or k in LABELS}
+        code={k:compile_one(v,k,'refresh' in keys) for k in REGIONS if k in keys or k in LABELS}
         groups=make_groups(v,keys,code)
         verify(v,groups,images.get(v))
         allgroups[v]=groups

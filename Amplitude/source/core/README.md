@@ -1,4 +1,4 @@
-# Amplitude Load Loose Files for PS3 (5.4) and PS4 (5.1)
+# Amplitude Load Loose Files for PS3 (5.5) and PS4 (5.2)
 
 > This guide covers the core-only build. Use the collection README and the top-level patches folder for the complete release.
 
@@ -24,14 +24,14 @@ Use the same case for the folder and file stems. IDs accept 1–64 ASCII letters
 
 Look for these guest messages after a fresh boot with guest output captured.
 
-- `[Amp] PS4 shared C registration 5.1 hook` means the database hook ran. If absent, check that the correct XML version and Load Loose Files toggle were applied and guest output is visible.
+- `[Amp] PS4 shared C registration 5.2 hook` means the database hook ran. If absent, check that the correct XML version and Load Loose Files toggle were applied and guest output is visible.
 - `missing database arrays` means the patch could not locate the expected database structure.
 - The PFS summary reports candidate folders and blocks read. Only direct child folders are scanned.
 - Look for file errors, rejected metadata or `registered in World1`. The summary counts additions per invocation. A later zero after a successful pass can reflect duplicate detection. If registration succeeded but the song is invisible, capture the log through opening Song Select and report the game mode.
 
 ## Build settings
 
-In `src/features.h`, set any of these defaults to 0 to omit that feature and rebuild. The builder runs the target C preprocessor for each platform. It includes only the selected hooks and instruction edits. All five default to 1. Turning them all off omits the Load Loose Files entry. Individual switches are independent, so disabling a loader can leave registered songs unplayable.
+In `src/features.h`, set any of these defaults to 0 to omit that feature and rebuild. The builder runs the target C preprocessor for each platform. It includes only the selected hooks and instruction edits. All six default to 1. Turning them all off omits the Load Loose Files entry. Individual switches are independent, except that AMP_REFRESH_SONGS needs AMP_REGISTER_SONGS. Disabling a loader can leave registered songs unplayable.
 
 | C macro | Effect |
 | --- | --- |
@@ -40,6 +40,7 @@ In `src/features.h`, set any of these defaults to 0 to omit that feature and reb
 | AMP_SKIP_EMPTY_EVENTS | Skip empty event vectors in the preview tick calculation for all songs |
 | AMP_SOURCE_RESOURCES | Allow the source resource fallback |
 | AMP_TEXT_DTA | Allow text DTA fallback for serialized data |
+| AMP_REFRESH_SONGS | Rescan custom songs whenever the song select opens |
 
 Faster animation (50 ms per step) and Wrap at both ends remain separate optional patch entries. Neither changes the number of input events.
 
@@ -79,6 +80,6 @@ Optional original-image checks use `python build.py all --elf EBOOT.elf --v100 b
 
 The C code handles scanning, registration, the preview guard and list settings. Assembly bridges preserve registers and replay displaced instructions. The existing fixed loader redirects, native file checks and branch edits live in tools/static.py. PS3 uses a freestanding PPC32 C payload with PPU save/restore bridges. PS4 uses position-independent x86-64 code in the FMOD wrapper area. That area must remain unused by the game and other patches.
 
-Tests execute generated UI and preview hooks, model PPU64 saves on a PPC32 emulator, and exercise the PS4 scanner with host C mocks and reconstructed PFS records. They check patch grouping across all 32 switch combinations. They do not run the real menus, emulator patch manager, resource loaders or audio playback.
+Tests execute generated UI and preview hooks, model PPU64 saves on a PPC32 emulator, and exercise the PS4 scanner with host C mocks and reconstructed PFS records. They run the song select rescan on both consoles (PS4 on the host with AddressSanitizer, PS3 on the PPC32 emulator), run the PS3 text DTA hook, and check patch grouping across all 64 switch combinations. They do not run the real menus, emulator patch manager, resource loaders or audio playback.
 
 Use NPUB31810 for the US game or NPEB02398 for the European game in place of <TITLE_ID>. The scanner follows the game’s region setting. If that setting is unavailable, it tries the US directory first and then the European directory.

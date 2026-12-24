@@ -40,13 +40,14 @@ static int walk_block(Work *w, unsigned used, DataArray *world,
     return used - end > 272 || !end;
 }
 
-static void scan_dir(Work *w, DataArray *world, DataArray *unlock, DataArray *campaign) {
+/* Returns 1 when the listing ended normally. */
+static int scan_dir(Work *w, DataArray *world, DataArray *unlock, DataArray *campaign) {
     int fd = sceKernelOpen(AMP_SONG_DIR, 0x20000, 0);
     if (fd < 0) {
         printf("[Amp] cannot open %s (0x%x)\n", AMP_SONG_DIR, fd);
-        return;
+        return 0;
     }
-    int folders = 0, blocks = 0;
+    int folders = 0, blocks = 0, complete = 0;
     unsigned used = 0;
     while (blocks < MAX_BLOCKS) {
         unsigned room = PFS_BLOCK - used;
@@ -55,25 +56,28 @@ static void scan_dir(Work *w, DataArray *world, DataArray *unlock, DataArray *ca
             printf("[Amp] PFS read error 0x%x\n", (unsigned)n);
             break;
         }
-        if (!n && !used) break;
+        if (!n && !used) { complete = 1; break; }
         used += (unsigned)n;
         if (n && used < PFS_BLOCK) continue;
         ++blocks;
         int result = walk_block(w, used, world, unlock, campaign, &folders);
-        if (result || !n) break;
+        if (result || !n) { complete = result >= 0; break; }
         used = 0;
     }
     sceKernelClose(fd);
     printf("[Amp] PFS scan: %d candidate(s), %d block(s)\n", folders, blocks);
     if (blocks == MAX_BLOCKS) printf("[Amp] PFS block limit reached\n");
+    return complete;
 }
 
-void scan(DataArray *world1, DataArray *unlock, DataArray *campaign) {
+int scan(DataArray *world1, DataArray *unlock, DataArray *campaign, Refresh *refresh) {
     Work *w = (Work *)game_Alloc(sizeof(Work), "AmpCustom", 0);
-    if (!w) { printf("[Amp] out of memory\n"); return; }
+    if (!w) { printf("[Amp] out of memory\n"); return 0; }
+    w->refresh = refresh;
     int before=world1->size;
-    scan_dir(w, world1, unlock, campaign);
+    int complete = scan_dir(w, world1, unlock, campaign);
     printf("[Amp] World1 added %d song(s)\n", (int)world1->size-before);
     game_Free(sizeof(Work), w, "AmpCustom");
     printf("[Amp] scan done\n");
+    return complete;
 }

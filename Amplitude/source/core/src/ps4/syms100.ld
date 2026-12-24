@@ -21,3 +21,5 @@ game_StreamOpen      = 0x95fd80;
 game_StreamFailed    = 0x9600e0;
 game_StreamClose     = 0x95fec0;
 game_ReadResource    = 0x62a040;
+game_SystemConfig    = 0x6768c0;
+game_WorldList       = 0x40db70;

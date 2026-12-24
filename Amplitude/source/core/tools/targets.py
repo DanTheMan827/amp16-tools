@@ -46,11 +46,15 @@ def identity(data):
 def site(key,a):
     """Translate only the known patch sites and their engine entry points."""
     if key!=BASE:return a
-    if a in (0xc1610,0x12b7b4,0x12b7b8,0x12d440,0x12d4e0,0x1747a4,0x1747a8,0x179090,0x17d304):
+    # The resolver (0x12b614), runtime resource reader (0x16a168) and the
+    # loader call site (0x16a4b4) lie between known sites of the -0x3f0 range.
+    if a in (0xc1610,0x12b614,0x12b7b4,0x12b7b8,0x12d440,0x12d4e0,0x16a168,0x16a4b4,0x16a4b8,
+             0x1747a4,0x1747a8,0x179090,0x17d304):
         return a-0x3f0
     if a in (0x847284,0xd25e6c,0xd25e2c,0xd25dcc,0xd25eac,0xd25dec,0xd25e4c,0xd2600c):
         return a-0x678
-    if 0x196d04<=a<=0x7eaea0:return a-0x418
+    # The song select refresh site is in the same function as 0x7eaea0.
+    if 0x196d04<=a<=0x7eaea0 or a in (0x7eaf58,0x7eaf5c):return a-0x418
     raise ValueError(hex(a))
 
 def translate(key,rows):

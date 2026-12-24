@@ -23,7 +23,8 @@ typedef struct DataArray {
     s16 line;               /* +0x16 */
 } DataArray;                /* 0x18 */
 
-enum { T_INT = 0, T_FLOAT = 1, T_SYM = 5, T_UNH = 6, T_ARRAY = 0x10, T_STRING = 0x12 };
+enum { T_INT = 0, T_FLOAT = 1, T_SYM = 5, T_UNH = 6, T_ARRAY = 0x10, T_COMMAND = 0x11,
+       T_STRING = 0x12, T_PROPERTY = 0x13 };
 
 #ifdef HOST
 #define HID
@@ -39,6 +40,7 @@ extern void game_DataArrayDtor(DataArray *a) HID;
 extern void game_PoolFree(size_t sz, void *p, const char *name) HID;
 extern void *game_Alloc(size_t sz, const char *name, int flags) HID;
 extern void game_Free(size_t sz, void *p, const char *name) HID;
+extern DataArray *game_SystemConfig(void) HID;
 /* ---- imports (PLT stubs) ---- */
 extern int printf(const char *fmt, ...) HID;
 extern int sceKernelOpen(const char *path, int flags, int mode) HID;

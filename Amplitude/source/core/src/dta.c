@@ -9,19 +9,19 @@ extern _Bool game_ReadResource(DtaResource *, void *, int);
 /* Use the runtime text reader. It handles directives, assigns the array to
  * resource+0x28 and releases its temporary reference. No cache writer runs. */
 static int read_source(DtaResource *resource, const char *name) {
-    _Alignas(16) unsigned char stream[0x250];
+    _Alignas(16) unsigned char stream[DTA_STREAM_SIZE];
     game_StreamOpen(stream, name, 0, 1);
     int opened = !game_StreamFailed(stream);
     if (opened) {
-        /* FileStream stores its name at +0x30 (512 bytes). Keep relative
-         * includes based on the logical file even for ps4/ siblings. */
+        /* FileStream stores its name in a 512-byte field. Keep relative
+         * includes based on the logical file even for ps3/ or ps4/ siblings. */
         if (name != resource->path) {
             unsigned i = 0;
             while (i < 511 && resource->path[i]) {
-                stream[0x30 + i] = resource->path[i];
+                stream[DTA_STREAM_NAME + i] = resource->path[i];
                 ++i;
             }
-            stream[0x30 + i] = 0;
+            stream[DTA_STREAM_NAME + i] = 0;
         }
         game_ReadResource(resource, stream, 0);
     }
@@ -30,8 +30,11 @@ static int read_source(DtaResource *resource, const char *name) {
 }
 
 /* Return true only to continue into the game's compiled reader. False
- * branches to the loader epilogue, preserving the array we already set. */
+ * branches to the loader epilogue, preserving the array we already set.
+ * PS3 enters through ps3/text_dta.S, which places its stub first. */
+#ifdef AMP_PS4
 __attribute__((section(".text.entry")))
+#endif
 _Bool amp_dta(DtaResource *resource, const char *suffix, DtaPath *compiled,
               unsigned char *rebuild, DtaTime *stamp) {
     const char *source = resource->path;
@@ -45,7 +48,7 @@ _Bool amp_dta(DtaResource *resource, const char *suffix, DtaPath *compiled,
     /* Derive the sibling from the engine's normalized compiled path.
      * This also handles nested directories and names like .moggsong. */
     const char *path = compiled->text;
-    static const char tail[] = "_dta_ps4";
+    static const char tail[] = DTA_COMPILED;
     char sibling[512];
     unsigned n = 0;
     if (!path) return 0;

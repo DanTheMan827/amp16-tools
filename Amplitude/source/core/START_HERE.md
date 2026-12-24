@@ -1,4 +1,4 @@
-# Amplitude Load Loose Files 5.1
+# Amplitude Load Loose Files 5.2
 
 > This guide covers the core-only build. Use the collection README and the top-level patches folder for the complete release.
 
@@ -7,13 +7,13 @@
 2. **RPCS3** (NPUB31810 or NPEB02398) — import the complete `dist/RPCS3/custom_songs.yml`. The optional `speed.yml` and `wrap.yml` are independent.
 3. **PS4** (CUSA02480) — choose the matching `dist/01.00` or `dist/01.01` folder. Install only its `shadPS4/Amplitude.xml` or `GoldHEN/CUSA02480.xml`. The BothVersions folder is an alternative if your loader filters by AppVer.
 4. Enable **Load Loose Files**. This includes registration, loose files, the empty preview event guard, source resource fallback and text DTA fallback. **Faster animation** and **Wrap at both ends** are optional.
-5. Extract each song one folder below the custom song directory, then cold boot. Use `/dev_hdd0/game/<TITLE_ID>/USRDIR/ps3/custom_songs/` on PS3 or `/app0/ps4/custom_songs/` on PS4.
+5. Extract each song one folder below the custom song directory, then cold boot. Later changes are picked up the next time the song select opens. Use `/dev_hdd0/game/<TITLE_ID>/USRDIR/ps3/custom_songs/` on PS3 or `/app0/ps4/custom_songs/` on PS4.
 
 For example, folder `foo` must contain `foo.moggsong`, `foo.mid` and `foo.mogg`. There is no recursive search or ZIP extraction. PS3 accepts directory entries only. PS4 ignores known regular file types and probes other candidates for the exact filenames. Incomplete folders can log errors and are skipped. Check the paths inside the metadata too. Registration does not rewrite them.
 
 ## PS4 diagnostics
 
-Look for `[Amp] PS4 shared C registration 5.1 hook`, individual `registered in World1` messages, a `[Amp] PFS scan` summary and a positive World1 count on the first pass. Candidate counts exclude hidden names and known regular files. They do not guarantee playable songs.
+Look for `[Amp] PS4 shared C registration 5.2 hook`, individual `registered in World1` messages, a `[Amp] PFS scan` summary and a positive World1 count on the first pass. Candidate counts exclude hidden names and known regular files. They do not guarantee playable songs.
 
 If no songs are added, check the mounted directory, file names and metadata. A later scan can report duplicates.
 

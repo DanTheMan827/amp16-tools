@@ -19,6 +19,8 @@ def compile_objects(name, mode, addr):
         return [directory/'entry.o', *(directory/(Path(c).stem+'.o') for c in c_sources('ps3',name))]
     target_dir = OUT / (f'{mode.lower()}-{addr:x}' if mode else name)
     flags = ['-D'+mode, '-DCONTINUE='+hex(addr+4)] if mode else []
+    if name == 'registration':
+        flags.append('-DAMP_BOOT_ONLY')
     target_dir.mkdir(parents=True, exist_ok=True)
     env=dict(os.environ,TMPDIR=str(OUT),ZIG_GLOBAL_CACHE_DIR=str(OUT/'zig-cache'))
     adapter='ui.S' if name=='scroll' else name+'.S'
@@ -153,10 +155,13 @@ def link(stub, *objects):
                 used.add(key)
         assert used == set(offsets)
 
-    if read(0) == 0x90780074:
-        assert read(12) == 0x7d8802a6 and read(24) == 0x816c1234
-        write(24, 0x816c0000 | (len(data) - 12))
-        data.extend(b'Amp3')
+    # Payload guard: "bl 1f; 1: mflr 12; ...; lwz 11,0x1234(12)". Point the
+    # load at a final marker so a truncated payload takes the original path.
+    for k in range(0, 32, 4):
+        if read(k) == 0x7d8802a6 and read(k+12) == 0x816c1234:
+            write(k+12, 0x816c0000 | (len(data) - k))
+            data.extend(b'Amp3')
+            break
     return bytes(data), entries[0], symbols
 
 
@@ -176,12 +181,12 @@ def payload(name, mode='', addr=0, key=PPU):
                 target=w&0x03fffffc
                 if w&1: new=site(key,target)
                 else:
-                    resume={'registration':0x70ceac,'preview':0xc1610,'scroll':addr}[name]
+                    resume=RESUME.get(name,addr)
                     assert target==resume+(28 if name=='preview' else 4)
                     new=site(key,resume)+(target-resume)
                 struct.pack_into('>I',image,off,0x48000002|new|(w&1))
                 found+=1
-            assert found==(17 if name=='registration' else 1)
+            assert found==EXPECTED_BRANCHES.get(name,1)
             data=bytes(image)
         return data,entry,syms
 
@@ -202,6 +207,14 @@ def save(key,title,note,rows,base_rows):
 STATIC = {'loose': loose3, 'resources': resources3, 'text_dta': text3}
 PREVIEW = 0xc1610
 REGISTER = 0x70ceac
+# Song select, ahead of the world list call (clrldi r4,r4,32).
+REFRESH = 0x7eaf58
+# DataResource loader call to the source/compiled resolver.
+TEXT_DTA = 0x16a4b4
+HOOKS = (('preview',PREVIEW), ('registration',REGISTER), ('refresh',REFRESH), ('text_dta',TEXT_DTA))
+RESUME = {'registration':REGISTER,'preview':PREVIEW,'refresh':REFRESH,'text_dta':TEXT_DTA}
+# Absolute branches in each adapter: resumes plus bla bridge calls.
+EXPECTED_BRANCHES = {'registration':17,'refresh':18,'text_dta':8,'preview':1}
 UI = [('speed','SET_SPEED',0x7eae9c,0x93fd001c),
       ('wrap','SET_WRAP',0x7eaea0,0x3860006c)]
 
@@ -209,7 +222,7 @@ def custom_rows(keys, images):
     # Fixed branch edits precede RPCS3 allocations. Each contiguous calloc
     # block has its own hook address and an exact count of zero-offset writes.
     rows = [('be32',a,v) for k in keys if k in STATIC for a,_,v in STATIC[k]]
-    for key,site in [('preview',PREVIEW), ('registration',REGISTER)]:
+    for key,site in HOOKS:
         if key in keys:
             rows.extend(block(site,images[key]))
     addresses = [a for _,a,_ in rows if a]
@@ -221,7 +234,8 @@ def all_patches(elf=None):
     if elf:
         b=read_ps3(elf)
         key=identity(b)
-        expected=[(REGISTER,0x90780074)]+[(a,w) for k,m,a,w in UI]+[(a,w) for k in keys if k in STATIC for a,w,v in STATIC[k]]
+        expected=[(REGISTER,0x90780074),(REFRESH,0x78840020),(REFRESH+4,0x807f790c),(REFRESH+8,0x4bf247c5),
+                  (TEXT_DTA,0x4bfc1161)]+[(a,w) for k,m,a,w in UI]+[(a,w) for k in keys if k in STATIC for a,w,v in STATIC[k]]
         for a,w in expected:
             assert struct.unpack_from('>I',b,site(key,a)-0x10000)[0]==w
         if 'preview' in keys:
@@ -229,7 +243,7 @@ def all_patches(elf=None):
             assert b[pos:pos+28].hex()=='4800502160000000806300083063fff8786400208064000060640000'
             assert b[pos+0x5020:pos+0x5024].hex()=='4e800020'
     def custom(key):
-        images={k:payload(k,key=key)[0] for k in keys if k not in STATIC}
+        images={k:payload(k,key=key)[0] for k in keys if k in dict(HOOKS)}
         return translate(key,custom_rows(keys,images))
     if keys:
         save('custom_songs','Load Loose Files',note(keys),custom(PPU),custom(BASE))
