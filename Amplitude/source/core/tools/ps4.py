@@ -14,7 +14,8 @@ VERS={
  '01.01':(0x3f6010,0x4d657e,0x926c50,0x5b131b,0xa5e760,
  '02725f42ac93e7857be5febc9719289f0104908f03aa66c7801615ce8ea35cdc')}
 # Each start is an existing wrapper boundary inside the supplied FMOD cave.
-REGIONS={'registration':(0,0x20a0),'preview':(0x20a0,0x21b0),'text_dta':(0x21b0,0x25a0),'speed':(0x25a0,0x28d0),'wrap':(0x28d0,0x2b00)}
+# The intro region belongs to the separate Skip Intro patch.
+REGIONS={'registration':(0,0x1f80),'intro':(0x1f80,0x20a0),'preview':(0x20a0,0x21b0),'text_dta':(0x21b0,0x25a0),'speed':(0x25a0,0x28d0),'wrap':(0x28d0,0x2b00)}
 DTA_SITE={'01.00':0x629d2a,'01.01':0x62a62a}
 # Song select calls the world list builder here. Load Loose Files rescans first.
 REFRESH_SITE={'01.00':0x4d64a9,'01.01':0x4d6619}

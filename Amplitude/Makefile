@@ -108,16 +108,19 @@ test: core $(TESTS)
 BACKER := $(WORK)/backer/build_backer.py
 UNLOCK := $(WORK)/unlocks/build.py
 CHEATS := $(WORK)/cheats/build.py
-COMMON_DEPS := $(CHEATS) $(CONFIG) $(BACKER) $(UNLOCK) build.py
+INTRO := $(WORK)/intro/build.py
+COMMON_DEPS := $(CHEATS) $(INTRO) $(CONFIG) $(BACKER) $(UNLOCK) build.py
 $(RPC): build/core-ps3.stamp $(COMMON_DEPS) combine_rpc.py
 	"$(PYTHON)" $(BACKER) --ps3
 	"$(PYTHON)" $(UNLOCK) --ps3
 	"$(PYTHON)" $(CHEATS) --ps3
+	"$(PYTHON)" $(INTRO) --ps3
 	"$(PYTHON)" build.py assemble ps3
 $(XML) &: build/core-ps4.stamp $(COMMON_DEPS)
 	"$(PYTHON)" $(BACKER) --ps4
 	"$(PYTHON)" $(UNLOCK) --ps4
 	"$(PYTHON)" $(CHEATS) --ps4
+	"$(PYTHON)" $(INTRO) --ps4
 	"$(PYTHON)" build.py assemble ps4
 
 package: check

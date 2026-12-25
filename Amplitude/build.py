@@ -19,6 +19,7 @@ def version_groups(src, version, brand):
     additions = [src/'unlocks'/brand/('Amplitude_Unlock_All.xml' if qt else name),
                  src/'backer'/brand/('Amplitude_Backer.xml' if qt else name)]
     additions.append(src/'cheats'/brand/'cheats.xml')
+    additions.append(src/'intro'/brand/'intro.xml')
     if qt:
         additions.append(src/'unlocks'/brand/'Amplitude_Resolution.xml')
     for path in additions:
@@ -116,7 +117,7 @@ def validate_ps4(dest):
                 groups[key] = touched
             presets = [k for k in groups if k.startswith('Render Resolution')]
             assert len(presets)==8
-            assert {'Enable Cheats','FPS Unlock','Unlock All Content','Automatic Backer Unlock',
+            assert {'Enable Cheats','Skip Intro','FPS Unlock','Unlock All Content','Automatic Backer Unlock',
                     'Song Select - Faster animation','Song Select - Wrap at both ends'} <= groups.keys()
             unlock = 0x4cb908 if version == '01.00' else 0x4cba78
             assert groups['Unlock All Content'] == {unlock:0x90, unlock+1:0x90}
@@ -150,6 +151,7 @@ def assemble(platform, work=WORK, dest=DEST):
     shutil.copytree(work/'core/dist/RPCS3',rpc)
     shutil.copy2(work/'backer/Amplitude_Backer.yml',rpc)
     shutil.copy2(work/'cheats/Amplitude_Cheats.yml',rpc)
+    shutil.copy2(work/'intro/Amplitude_Skip_Intro.yml',rpc)
     for path in (work/'unlocks/RPCS3').glob('*.yml'):
         shutil.copy2(path,rpc)
     validate_ps3(stage)
@@ -188,6 +190,7 @@ def verify(platform, paths):
         shutil.copytree(ROOT/'source',work,ignore=shutil.ignore_patterns('build','dist','__pycache__','*.xml','*.yml'))
         for script,params in [('core/build.py',[platform,*flags]),
                               ('cheats/build.py',['--'+platform,*paths]),
+                              ('intro/build.py',['--'+platform,*paths]),
                               ('backer/build_backer.py',args),('unlocks/build.py',args)]:
             subprocess.run([sys.executable,str(work/script),*params],check=True)
         assemble(platform,work,dest)

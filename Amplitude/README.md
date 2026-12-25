@@ -14,7 +14,7 @@ Back up your current patches and save data. Use a supported executable, remove o
 
 ## PS4 installation
 
-Install **one XML per loader**. Each file covers both 01.00 and 01.01, with 15 options per version. Each group uses an exact AppVer because addresses differ between builds. Use a version-aware loader. Do not combine the old single-version files with this release.
+Install **one XML per loader**. Each file covers both 01.00 and 01.01, with 16 options per version. Each group uses an exact AppVer because addresses differ between builds. Use a version-aware loader. Do not combine the old single-version files with this release.
 
 - **shadPS4 on Windows** — close the launcher. Move old Amplitude XMLs out of the patches directory. Copy Amplitude.xml into `%APPDATA%\shadPS4\patches\shadPS4\` or the portable `user\patches\shadPS4\` directory. Regenerate files.json if needed. There should be only one entry for CUSA02480 in that repository. Reopen Cheats / Patches, select the Patches tab and save your choices. Reopen it to verify they persisted. **Unlock All Content starts enabled.** Re-enable Load Loose Files if you use it. QtLauncher can clear the other version's checkboxes when saving. After switching game versions, check your selections again and save before launch.
 - **GoldHEN** — put CUSA02480.xml in the patch loader's XML directory. Preserve any unrelated patches from your existing file. Select the desired options in your loader.
@@ -42,6 +42,7 @@ The 1.00 code layout needs different branch targets. The original and keyrev04 p
 | Unlock All Content | Activate the game's unlock_all startup option |
 | Automatic Backer Unlock | Backer status, ship and song independently of Unlock All |
 | Enable Cheats | Enable the game’s native cheat manager at startup |
+| Skip Intro | Boot straight to the title screen |
 | FPS Unlock | Activate no_vsync and set the game's frame wait to zero |
 
 **FPS Unlock** is optional on both platforms. It disables the game’s internal VSync. The PS4 flag change has been verified in simulation. Actual frame rates and latency still need live testing.
@@ -55,6 +56,22 @@ On both platforms, Unlock All includes the local backer checks. Use Automatic Ba
 This optional patch clears the game's `disable_cheats` setting during initialization on both consoles. It lets the game initialize its own cheat manager, load `long_cheats` and register its script handlers. Cold boot after enabling it. The patch is independent of Unlock All Content. To test it in isolation, disable Unlock All Content first.
 
 The game data supplies the cheat definitions. The patch adds no new menu, codes or key mappings. If the retail data lacks the required cheat configuration, startup may fail or no codes may be available. Disable the patch and cold boot to restore normal startup. Native cheat-use tracking remains intact. Branch behavior has been simulated. No live code sequence has been confirmed.
+
+## Skip Intro
+
+This optional patch boots straight to the “Press X To Begin” title screen. It skips the Sony and Harmonix logos, the ESRB or PEGI rating screen and the Harmonix intro movie on both consoles.
+
+At boot the game loads `ui/startup/startup.layout`. That screen only plays the intro and then runs `$ui goto "ui/start.layout"`. The patch makes the first load name `ui/start.layout` directly. The boot state already waits for that layout.
+
+Loading the title screen alone is not enough. While the intro plays, the shell's boot preloader requests a fixed list of scenes with the `copy_on_instance` flag set, one at a time. The flag makes each later use of a scene a fresh copy. Every shell layout except the title screen loads its background as a unique resource. The title screen uses the shared `ui/shell/organic.scene` and relies on that flag. Without the intro the title screen loads first and, after you return from the main menu, has no background. So before loading the title screen, the patch queues the leading list entries, up to and including the background, with the same request and flags the preloader uses. The preloader then continues with the rest of the list as usual.
+
+| Target | Hook | Code | Queued before the title screen |
+| --- | --- | --- | --- |
+| PS3 | `0x7def78` (1.00: `0x7deb60`) | 14-word RPCS3 allocation calling `0x4bf83c` | `ui/shell/organic.scene` (list `0x105cc90`) |
+| PS4 01.00 | `0x4cd151` | 74 bytes at `0xa5fa80` calling `0x52b7a0` | `ui/start.scene`, `ui/shell/organic.scene` (list `0x13bcb80`) |
+| PS4 01.01 | `0x4cd2c1` | 74 bytes at `0xa606e0` calling `0x52c400` | Same, list `0x13c0b80` |
+
+The PS4 code uses the `intro` region of the FMOD wrapper area, `0x1f80` to `0x20a0`, so Load Loose Files and Skip Intro can be enabled together. The tests run each hook with the request stubbed, and with the original executables they check every instruction and string the patch relies on. The PS3 1.00 addresses follow the known code shift and have not been checked against that executable.
 
 ## Load Loose Files
 
@@ -147,6 +164,7 @@ The top-level build keeps the shipped patches intact. Packages omit the local co
 | source/core/tools/ | Compilation, linking, static loader edits and patch output |
 | source/core/tests/ | Host mocks, synthetic fixtures, switch combinations and instruction simulation |
 | source/cheats/build.py | Native cheat manager startup patches and instruction tests |
+| source/intro/build.py | Skip Intro patches and instruction tests |
 | source/backer/build_backer.py | Backer patches and tests |
 | source/unlocks/build.py | Unlock All, FPS and resolution generators and tests |
 

@@ -10,6 +10,7 @@ This repo contains a save converter to go between PS3/PS4 format, and a number o
 - **FPS Unlock:** Disables the game's internal VSync to allow higher frame rates and potentially reduce input latency.
 - **Automatic Backer Unlock:** Enable local backer status, ship and song while active. Requires original assets.
 - **Enable Cheats:** Enables the built-in cheat manager at startup.
+- **Skip Intro:** Boots straight to the title screen, skipping the logos, rating screen and intro movie.
 - **Render Resolution:** Various render resolution patches ranging from 720p to 4320p (8k).  Probably not extremely useful for real systems.
 
 ## AI

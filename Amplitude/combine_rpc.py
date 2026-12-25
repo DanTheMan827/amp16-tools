@@ -15,7 +15,7 @@ def combine(folder, out):
             assert len(doc[k]) == 1 and expected[k].keys().isdisjoint(doc[k])
             expected[k].update(doc[k])
             blocks[k].append(raw.split(k+':\n',1)[1].split('\nPPU-',1)[0].rstrip())
-    assert len(expected[PPUS[0]]) in (6,7)
+    assert len(expected[PPUS[0]]) in (7,8)
     text='Version: 1.2\n\n'+'\n\n'.join(k+':\n'+'\n'.join(blocks[k]) for k in PPUS)+'\n'
     assert yaml.safe_load(text)=={'Version':1.2,**expected}
     out.write_text(text)
